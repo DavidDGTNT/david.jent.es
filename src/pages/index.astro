@@ -1,14 +1,49 @@
 ---
+import Age from "../components/Age.astro";
+import BasicPage from "../templates/BasicPage.astro";
+import Link from "../components/Link.astro";
+import Image from "astro/components/Image.astro";
+import coastertracker from "../assets/coastertracker.png";
+import coffeeapp from "../assets/coffeeapp.png";
+import ImageZoom from "astro-image-zoom/ImageZoom.astro";
+import { Icon } from "astro-icon/components";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>David Jentes</title>
-	</head>
-	<body>
-		<h1>David Jentes</h1>
-	</body>
-</html>
+<BasicPage>
+    <p class="text-3xl">Hi there!</p>
+    <p>My name is David, and I'm <Age birthday="2008-05-19" article />-year-old computer science student at <Link href="https://cedarville.edu">Cedarville University</Link>!</p>
+    <p>Since you probably want to know what I'm interested in, let's just say you've opened Pandora's box. I'm interested in programming, which is the obvious interest, but I'm also interested in video games, music, theology, airplanes (including flight simulation), roller coasters, and several other random things.</p>
+    <p>One thing that you should know about me is that I'm unapologetically a Christian, and love to discuss various things from theology to apologetics to worship music to the Bible in general.</p>
+    <h2 class="text-2xl">Experience</h2>
+    <h3 class="text-xl">Junior Programmer/Systems Analyst &mdash; <Link href="https://aceschooloftomorrow.com">A.C.E. School of Tomorrow</Link> &mdash; August 2025 - August 2026</h3>
+    <p>During my year at A.C.E., I had the chance to exercise my interest in computers and programming in various different capacities. In particular, I:</p>
+    <ul class="ml-5 space-y-1 list-disc">
+        <li>Architected a unified event management system that handles attendee registration, business logic, and automated, data-driven document rendering.</li>
+        <li>Secured internal and external legacy PHP applications by auditing existing source code and patching SQL injection and cross-site scripting vulnerabilities.</li>
+        <li>Supported outside departments by logging into a production Ubuntu GNU/Linux server to hotfix complex and critical bugs escalated by internal users and frontline staff.</li>
+        <li>Collaborated on an overhaul of an application that digitized a legacy paper form process, guiding both applicants and staff through completion and approval workflows.</li>
+        <li>Assisted in maintaining and creating new MySQL schemas, as well as analyzed, queried, and updated data inside Microsoft SQL Server and NetSuite using SuiteQL for data retrieval.</li>
+        <li>Diagnosed and resolved data integrity issues in a legacy Visual Basic 6 application containing sensitive current and historical student records, working with Windows Server.</li>
+        <li>Extracted legacy data from a Microsoft Access database by parsing Visual Basic for Applications code and using Python to reformat the data into a human-readable CSV.</li>
+    </ul>
+    <h2 class="text-2xl">Projects</h2>
+    <p>I'm working on at least one side project at the moment, at least when I'm not doing something else related to my social life or one of my hobbies.</p>
+    <h3 class="text-xl">Coaster Tracker</h3>
+    <p>Very much a working title, but this is my main side project. I'll put it out on a public GitHub repo when I think it's ready to release. It's very close to finished. After I get basic visit recording finished, I plan to integrate an algorithm to assist coaster enthusiasts in ranking their favorite roller coasters. I'm building it with NestJS, TypeORM, React, Vite, React Router, and TanStack Query.</p>
+    <ImageZoom>
+        <Image src={coastertracker} alt="Page in coaster tracker for Holiday World showing coasters, visits, and recording laps on individual coasters" class="lg:max-w-xl rounded-3xl m-auto text-center border border-gray-200 dark:border-gray-700" format="webp" />
+    </ImageZoom>
+    <h3 class="text-xl mt-5">Coffee Ordering Application</h3>
+    <p>Written for my high school's coffee fundraiser and kept somewhat private (thus no link and not open-source), helping them to be able to take orders online in a relatively simple fashion. Originally built entirely in PHP, it currently runs on Deno for the backend with two React frontends, one for users and one for those running the coffee shop to place an in-person order.</p>
+    <ImageZoom>
+        <Image src={coffeeapp} alt="Customer-facing interface of coffee app" class="lg:max-w-xl rounded-3xl m-auto text-center border border-gray-200 dark:border-gray-700" format="webp" />
+    </ImageZoom>
+    <h3 class="text-xl mt-5"><Link href="https://github.com/gearshift-smp/modpack">GearShift SMP</Link></h3>
+    <p>A now-defunct Minecraft server I used to run. This helped me to better understand the community dynamics of running a server, while also understanding more of the technical side of things, and since it was a modified server, I had to figure out some infrastructure to distribute the correct modifications to players (packwiz).</p>
+    <h3 class="text-xl">This website!</h3>
+    <p>I wrote this website by myself (with a small bit of AI assistance) in Astro using Tailwind.</p>
+    <h3 class="text-xl">Open source contributions</h3>
+    <p>I've contributed to a couple of smaller open source project, through reporting issues and the occasional pull request, namely <Link href="https://github.com/taciturnaxolotl/CedarLogic">CedarLogic</Link> and <Link href="https://github.com/FaithLife-Community/oudedetai">Ou Dedetai (Logos on Linux)</Link>.</p>
+    <h2 class="text-2xl">Résumé</h2>
+    <p>I'll try and get a public one out here soon.</p>
+</BasicPage>

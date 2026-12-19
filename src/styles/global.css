@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Montserrat", sans-serif;
+    --font-serif: "IBM Plex Serif", Georgia, serif;
+    --font-mono: "Source Code Pro", monospace;
+}
+
+.rtBibleRef {
+    text-decoration: underline;
+    text-decoration-color: oklch(87.2% 0.01 258.338);
+    transition: text-decoration-color 200ms;
+}
+
+.rtBibleRef:hover {
+    text-decoration-color: #000000;
+}
+
+@media (prefers-color-scheme: dark) {
+    .rtBibleRef {
+        text-decoration-color: oklch(55.1% 0.027 264.364);
+    }
+
+    .rtBibleRef:hover {
+        text-decoration-color: #ffffff;
+    }
+}
+
+footer .rtBibleRef {
+    text-decoration-color: oklch(55.1% 0.027 264.364);
+}
+
+footer .rtBibleRef:hover {
+    text-decoration-color: #ffffff;
+}
+
+.rtLibronix {
+    display: inline-block;
+}

@@ -1,0 +1,16 @@
+---
+const { header, footer, icon, class: className, ...props } = Astro.props
+---
+<a
+    {...props}
+    class:list={[
+        "transition-colors duration-200",
+        (header || footer)
+            ? "decoration-gray-500 hover:decoration-white"
+            : "decoration-gray-400 dark:decoration-gray-500 hover:decoration-black dark:hover:decoration-white",
+        !icon && "underline",
+        className
+    ]}
+>
+    <slot />
+</a>

@@ -1,0 +1,36 @@
+---
+const { birthday, article = false } = Astro.props;
+---
+
+<span
+        class="auto-age"
+        data-birthday={birthday}
+        data-article={article ? "true" : "false"}
+></span>
+
+<script>
+    document.querySelectorAll<HTMLElement>(".auto-age").forEach((element) => {
+        const [year, month, day] = element.dataset.birthday!
+            .split("-")
+            .map(Number);
+
+        const today = new Date();
+        let age = today.getFullYear() - year;
+
+        if (
+            today.getMonth() + 1 < month ||
+            (today.getMonth() + 1 === month && today.getDate() < day)
+        ) {
+            age--;
+        }
+
+        const useAn = age === 8 || age === 11 || age === 18
+            || (age >= 80 && age < 90);
+
+        const article = useAn ? "an" : "a";
+
+        element.textContent = element.dataset.article === "true"
+            ? `${article} ${age}`
+            : String(age);
+    });
+</script>

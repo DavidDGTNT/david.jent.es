@@ -1,0 +1,16 @@
+---
+import { Icon } from "astro-icon/components"
+import Link from "./Link.astro"
+---
+
+<footer class="p-5 ps-20 bg-gray-700 text-white text-2xl inline-block w-full">
+    <div class="h-20 content-center">
+        <h1 class="text-4xl font-bold text-blue-500 mb-5"><a href="/">David Jentes</a></h1>
+    </div>
+    <Link footer="true" href="mailto:david@jent.es"><Icon name="lucide:mail" class="inline-block mr-2" />E-mail me</Link><br /><br />
+    <div class="mb-5 *:inline-block *:p-1">
+        <Link icon href="https://linkedin.com/in/david-jentes" aria-label="LinkedIn"><Icon name="fa7-brands:linkedin" /></Link>
+        <Link icon href="https://github.com/daviddgtnt" aria-label="GitHub"><Icon name="fa7-brands:github" /></Link>
+    </div>
+    <span class="text-white">Psalm 150:6</span>
+</footer>
